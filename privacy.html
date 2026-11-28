@@ -63,7 +63,7 @@ h1,h2.serif,.serif,h3{font-family:Literata,Georgia,serif;font-weight:600;color:v
 .brand .bname{display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0;overflow-wrap:normal}
 .brand .bname b{font-family:Poppins,system-ui,sans-serif;font-weight:600;font-size:1.6rem;line-height:1.05;letter-spacing:.005em;color:var(--cream)}
 .brand .bname small{font-family:Poppins,system-ui,sans-serif;font-weight:700;font-size:.8rem;line-height:1.1;letter-spacing:.26em;text-transform:uppercase;color:#F1BA3C}.brand .bname{overflow:visible}.brand .bname small.btag{display:grid;grid-template-columns:minmax(.8em,1fr) auto minmax(.8em,1fr);align-items:center;column-gap:.22em;width:100%;line-height:1.1;overflow:visible}.brand .bname small.btag .btag-txt{display:block;white-space:nowrap}.brand .bname small.btag .btwig{display:block;width:100%;max-width:2.7em;height:1.2em;overflow:visible;pointer-events:none}.brand .bname small.btag .btwig-kui{justify-self:end}.brand .bname small.btag .btwig-lipa{justify-self:start}
-.brand:focus-visible .bname b{color:var(--gold)}@media (hover:hover) and (pointer:fine){.brand:hover .bname b{color:var(--gold)}}
+.brand:focus-visible{outline:2px solid var(--gold);outline-offset:3px;background:transparent;color:inherit}.brand:focus-visible .bname b{color:var(--gold)}@media (hover:hover) and (pointer:fine){.brand:hover .bname b{color:var(--gold)}}
 .skip{position:fixed;left:12px;top:10px;z-index:100;padding:10px 18px;border-radius:999px;background:var(--gold);color:var(--ink);font-weight:600;font-size:.95rem;text-decoration:none;transform:translateY(-160%);opacity:0;transition:transform .15s,opacity .15s}
 .skip:focus,.skip:focus-visible{transform:none;opacity:1;outline:2px solid var(--cream);outline-offset:3px}
 main:focus{outline:none}
@@ -78,7 +78,7 @@ main:focus{outline:none}
 .bar .btn{min-height:44px;padding:0 18px;font-size:.9rem}
 @media (max-width:1179px){
  .bar{flex-wrap:wrap;align-items:center;row-gap:2px;padding-bottom:6px}
- .bar>.brand{min-width:0;flex:1 1 auto}
+ .bar>.brand{min-width:0;flex:0 1 auto}
  .bar>.btn{flex:none;white-space:nowrap}
  .bar>nav{order:3;flex:1 0 100%;margin:0}
  .links{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:0 0;padding:0 0 2px;overflow:visible;-webkit-mask-image:none;mask-image:none}
@@ -86,7 +86,7 @@ main:focus{outline:none}
  .links a{padding:0 9px;font-size:.82rem}}
 @media (max-width:759px){
  .bar{flex-wrap:wrap;gap:8px;padding-bottom:6px}
- .bar>.brand{flex:1 1 0;min-width:0}
+ .bar>.brand{flex:0 1 auto;min-width:0}
  .hnav{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
  .hnav-btn{order:2;flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0;border-radius:10px;cursor:pointer;color:var(--cream);background:transparent;border:1px solid var(--line)}
  .hnav-btn:focus-visible,.hnav:focus-visible+.hnav-btn{border-color:var(--gold);color:var(--gold)}@media (hover:hover) and (pointer:fine){.hnav-btn:hover{border-color:var(--gold);color:var(--gold)}}
@@ -121,7 +121,7 @@ main:focus{outline:none}
 .art{position:relative;margin:0;width:100%;max-width:500px;justify-self:center}
 .art::before{content:"";position:absolute;inset:-8% -10% 2%;background:radial-gradient(closest-side,rgba(241,197,94,.26),rgba(232,179,58,.08) 60%,transparent);z-index:0;pointer-events:none}
 .art picture,.art img{position:relative;z-index:1;display:block;width:100%;height:auto}
-.art figcaption{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;margin-top:12px;text-align:center;font-family:Literata,Georgia,serif;font-size:1.05rem;color:var(--cream)}
+.art figcaption{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;padding-inline:8.4259259259% 7.4074074074%;margin-top:12px;text-align:center;font-family:Literata,Georgia,serif;font-size:1.05rem;color:var(--cream)}@media (max-width:479px){.art figcaption{font-size:.92rem;column-gap:.65rem}}
 @media (max-width:859px){.hero .wrap{grid-template-columns:1fr}.art{max-width:520px;margin:0 auto;order:-1}}
 /* name */
 .name .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
@@ -134,8 +134,8 @@ main:focus{outline:none}
 .trees{display:grid;gap:14px}
 .tree{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
 .tree .ic{width:96px;height:96px;flex:none;border-radius:50%;background:#F4ECDA;border:2px solid var(--gold);box-shadow:0 6px 18px rgba(0,0,0,.22);display:grid;place-items:center}
-.tree .ic img{display:block;height:82px;width:auto}
-@media (max-width:374px){.tree{gap:12px;padding:16px}.tree .ic{width:80px;height:80px}.tree .ic img{height:68px}}
+.tree .ic{overflow:hidden}.tree .ic img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+@media (max-width:374px){.tree{gap:12px;padding:16px}.tree .ic{width:80px;height:80px}}
 .tree p{color:var(--text);line-height:1.5}
 .tree p strong{display:block;font-family:Literata,Georgia,serif;font-size:1.6rem;font-weight:600;color:var(--cream);line-height:1.15;margin-bottom:2px}
 .tree.two{background:transparent;border-style:dashed}
@@ -176,7 +176,7 @@ main:focus{outline:none}
 .social a{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--cream);min-height:44px}
 .social .ic{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(244,236,218,.06);border:1px solid rgba(244,236,218,.35);transition:all .2s}
 .social a:focus-visible .ic{background:var(--gold);border-color:var(--gold);color:var(--ink)}@media (hover:hover) and (pointer:fine){.social a:hover .ic{background:var(--gold);border-color:var(--gold);color:var(--ink)}}
-.social svg{width:18px;height:18px;fill:currentColor}
+.social svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;overflow:visible}
 .social .lbl{font-size:.74rem;font-weight:500;color:var(--cream);transition:color .2s}
 .social a:focus-visible .lbl{color:var(--gold)}@media (hover:hover) and (pointer:fine){.social a:hover .lbl{color:var(--gold)}}
 @media (max-width:600px){.social{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px;max-width:300px;margin-left:auto;margin-right:auto}}

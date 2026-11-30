@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kui Lipa Health – Email Signature Generator</title>
+<style>
+  :root{--ink:#1C352C;--muted:#4E6058;--brown:#A8664C;--gold:#E8B33A;--band:#1F3A30;--cream:#FBF5E8;--line:#E6E0D0}
+  *{box-sizing:border-box}
+  body{margin:0;background:#F7F4EC;color:var(--ink);font-family:Verdana,Tahoma,Arial,sans-serif;font-size:14px;line-height:1.5}
+  header{background:var(--band);color:var(--cream);padding:18px 24px;display:flex;align-items:center;gap:14px}
+  header img{width:44px;height:44px}
+  header h1{font-family:Georgia,'Times New Roman',serif;font-size:20px;margin:0;font-weight:bold}
+  header p{margin:0;font-size:12px;color:#E6E0D0}
+  main{max-width:1080px;margin:0 auto;padding:24px;display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px}
+  main>section{min-width:0}
+  @media (max-width:860px){main{grid-template-columns:minmax(0,1fr);padding:16px}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px}
+  h2{font-size:15px;margin:0 0 14px}
+  label{display:block;font-weight:bold;font-size:13px;margin:14px 0 4px}
+  label small{font-weight:normal;color:var(--muted)}
+  input{width:100%;font:inherit;font-size:16px;padding:9px 11px;border:1px solid #C9C2B0;border-radius:6px;color:var(--ink);background:#fff}
+  input:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--band)}
+  .hint{font-size:12px;color:var(--muted);margin-top:4px}
+  .warn{font-size:12px;color:#8C4F37;margin-top:6px;display:none}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  button{font:inherit;font-weight:bold;font-size:14px;border:0;border-radius:20px;padding:10px 18px;cursor:pointer}
+  .primary{background:var(--gold);color:var(--ink)}
+  .secondary{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+  button:focus-visible{outline:2px solid var(--band);outline-offset:2px}
+  #status{font-size:13px;color:var(--band);margin-top:10px;min-height:20px;font-weight:bold}
+  .preview{background:#fff;border:1px dashed #C9C2B0;border-radius:8px;padding:20px;overflow-x:auto}
+  ol{padding-left:20px;margin:8px 0 0}
+  li{margin:6px 0}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .tabs button{font-size:12px;padding:6px 12px;background:#F3EEE2;color:var(--ink)}
+  .tabs button[aria-pressed=true]{background:var(--band);color:var(--cream)}
+  .steps{display:none}.steps.on{display:block}
+</style>
+</head>
+<body>
+<header>
+  <img src="https://kuilipahealth.com/email/klh-emblem.png" alt="">
+  <div><h1>Email Signature Generator</h1><p>Kui Lipa Health · for staff use</p></div>
+</header>
+<main>
+  <section class="card" aria-labelledby="f-h">
+    <h2 id="f-h">1. Enter your details</h2>
+    <label for="name">Full name</label>
+    <input id="name" autocomplete="name" placeholder="e.g. Maria Lopez">
+    <label for="title">Job title</label>
+    <input id="title" autocomplete="organization-title" placeholder="e.g. Patient Care Coordinator">
+    <div class="hint">Use your official title. Clinical titles (RN, NP, FNP, MA) only once you're licensed or certified.</div>
+    <div class="warn" id="titlewarn">Check this title: "Nurse Practitioner" and "NP" may only be used once licensed in Arizona. Until then, use "Future Family Nurse Practitioner".</div>
+    <label for="email">Work email</label>
+    <input id="email" type="email" autocomplete="email" placeholder="name@kuilipahealth.com">
+    <div class="warn" id="emailwarn">Use your @kuilipahealth.com address.</div>
+    <label for="ext">Extension <small>(optional)</small></label>
+    <input id="ext" inputmode="numeric" maxlength="6" placeholder="e.g. 104">
+    <div class="hint">Shown as "(602) 905-2222 ext. 104". Tapping it on a phone dials the extension automatically.</div>
+    <div class="row">
+      <button class="primary" id="copy">Copy signature</button>
+      <button class="secondary" id="dl">Download .html</button>
+    </div>
+    <div id="status" role="status" aria-live="polite"></div>
+  </section>
+
+  <section>
+    <div class="card">
+      <h2>2. Preview</h2>
+      <div class="preview"><div id="sig"></div></div>
+    </div>
+    <div class="card" style="margin-top:20px">
+      <h2>3. Paste it into your email app</h2>
+      <div class="tabs" role="group" aria-label="Email app">
+        <button aria-pressed="true" data-t="gmail">Gmail</button>
+        <button aria-pressed="false" data-t="outlook">Outlook</button>
+        <button aria-pressed="false" data-t="apple">Apple Mail</button>
+      </div>
+      <div class="steps on" id="t-gmail"><ol>
+        <li>Click <b>Copy signature</b>.</li>
+        <li>In Gmail, open <b>Settings (gear) › See all settings › General › Signature</b> and click <b>Create new</b>.</li>
+        <li>Paste with Cmd+V (Mac) or Ctrl+V (Windows), then set it as the default for new emails and replies.</li>
+        <li>Scroll down and click <b>Save Changes</b>.</li></ol></div>
+      <div class="steps" id="t-outlook"><ol>
+        <li>Click <b>Copy signature</b>.</li>
+        <li>In Outlook, open <b>Settings › Mail › Compose and reply › Email signature</b> (or File › Options › Mail › Signatures on Windows desktop) and create a new signature.</li>
+        <li>Paste with Cmd+V or Ctrl+V, choose it as the default for new messages, and save.</li></ol></div>
+      <div class="steps" id="t-apple"><ol>
+        <li>Click <b>Download .html</b> and open the file in Safari, then press Cmd+A and Cmd+C.</li>
+        <li>In Mail, open <b>Settings › Signatures</b>, pick your account, click <b>+</b>, and uncheck <b>Always match my default message font</b>.</li>
+        <li>Paste with Cmd+V. Close Settings to save.</li></ol></div>
+      <p class="hint" style="margin-top:12px">Menu names vary by app version. Install the signature on each device you send from. Questions: <a href="mailto:hello@kuilipahealth.com" style="color:var(--band)">hello@kuilipahealth.com</a></p>
+    </div>
+  </section>
+</main>
+<script>
+const TPL = "<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" width=\"560\" style=\"border-collapse:collapse;width:100%;max-width:560px;font-family:Verdana,Tahoma,Arial,sans-serif;color:#1C352C;\">\n  <tr>\n    <!-- Emblem: left edge lines up with the band; 18px gap to the gold bar -->\n    <td width=\"32%\" valign=\"top\" align=\"left\" style=\"width:32%;max-width:178px;padding:4px 18px 0 0;\">\n      <a href=\"https://kuilipahealth.com/\" style=\"text-decoration:none;\"><img src=\"https://kuilipahealth.com/email/klh-emblem.png\" width=\"160\" height=\"160\" alt=\"Kui Lipa Health\" style=\"display:block;width:100%;max-width:160px;height:auto;border:0;\"></a>\n    </td>\n    <!-- Details, with the gold bar as a left border -->\n    <td valign=\"middle\" style=\"padding:2px 0 2px 18px;border-left:3px solid #E8B33A;font-family:Verdana,Tahoma,Arial,sans-serif;\">\n      <div style=\"font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:23px;font-weight:bold;color:#1C352C;\">{{NAME}}</div>\n      <div style=\"font-size:12px;line-height:17px;font-weight:bold;color:#A8664C;padding-top:2px;\">{{TITLE}}</div>\n      <div style=\"font-size:12px;line-height:17px;color:#1C352C;padding-top:5px;font-weight:bold;\"><a href=\"https://kuilipahealth.com/\" style=\"color:#1C352C;text-decoration:none;font-weight:bold;\">Kui Lipa Health</a> &middot; Family Care</div>\n      <div style=\"padding-top:5px;font-family:Verdana,Tahoma,Arial,sans-serif;font-size:12px;line-height:22px;color:#1C352C;\">\n        <span style=\"display:inline-block;white-space:nowrap;margin:1px 16px 1px 0;\"><img src=\"https://kuilipahealth.com/email/icon-phone.png\" width=\"18\" height=\"18\" alt=\"Main\" style=\"display:inline-block;width:18px;height:18px;border:0;vertical-align:middle;\">&nbsp;&nbsp;<span style=\"vertical-align:middle;\"><a href=\"{{TEL}}\" style=\"color:#1C352C;text-decoration:none;\">(602) 905-2222{{EXT}}</a></span></span><span style=\"display:inline-block;white-space:nowrap;margin:1px 16px 1px 0;\"><img src=\"https://kuilipahealth.com/email/icon-fax.png\" width=\"18\" height=\"18\" alt=\"Fax\" style=\"display:inline-block;width:18px;height:18px;border:0;vertical-align:middle;\">&nbsp;&nbsp;<span style=\"vertical-align:middle;\"><span style=\"color:#4E6058;\">(602) 905-7777</span></span></span><br>\n        <span style=\"display:inline-block;white-space:nowrap;margin:1px 16px 1px 0;\"><img src=\"https://kuilipahealth.com/email/icon-email.png\" width=\"18\" height=\"18\" alt=\"Email\" style=\"display:inline-block;width:18px;height:18px;border:0;vertical-align:middle;\">&nbsp;&nbsp;<span style=\"vertical-align:middle;\"><a href=\"mailto:{{EMAIL}}\" style=\"color:#1C352C;text-decoration:none;\">{{EMAIL}}</a></span></span><br>\n        <span style=\"display:inline-block;white-space:nowrap;margin:1px 16px 1px 0;\"><img src=\"https://kuilipahealth.com/email/icon-web.png\" width=\"18\" height=\"18\" alt=\"Website\" style=\"display:inline-block;width:18px;height:18px;border:0;vertical-align:middle;\">&nbsp;&nbsp;<span style=\"vertical-align:middle;\"><a href=\"https://kuilipahealth.com/\" style=\"color:#1C352C;text-decoration:none;\">kuilipahealth.com</a></span></span>\n      </div>\n      <div style=\"font-size:11px;line-height:16px;color:#1C352C;padding-top:8px;\"><a href=\"https://www.facebook.com/kuilipahealth\" style=\"color:#1C352C;text-decoration:none;font-weight:bold;\">Facebook</a> <span style=\"color:#9AA8A1;\">&middot;</span> <a href=\"https://www.instagram.com/kuilipahealth/\" style=\"color:#1C352C;text-decoration:none;font-weight:bold;\">Instagram</a> <span style=\"color:#9AA8A1;\">&middot;</span> <a href=\"https://www.tiktok.com/@kuilipahealth\" style=\"color:#1C352C;text-decoration:none;font-weight:bold;\">TikTok</a> <span style=\"color:#9AA8A1;\">&middot;</span> <a href=\"https://www.youtube.com/@kuilipahealth\" style=\"color:#1C352C;text-decoration:none;font-weight:bold;\">YouTube</a> <span style=\"color:#9AA8A1;\">&middot;</span> <a href=\"https://www.threads.com/@kuilipahealth\" style=\"color:#1C352C;text-decoration:none;font-weight:bold;\">Threads</a></div>\n    </td>\n  </tr>\n\n  <!-- Tagline band: one line on desktop; text wraps before the button on narrow phone screens -->\n  <tr>\n    <td colspan=\"2\" style=\"padding-top:14px;\">\n      <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" width=\"100%\" style=\"border-collapse:collapse;width:100%;\">\n        <tr>\n          <td valign=\"middle\" style=\"background:#1F3A30;padding:8px 0 8px 14px;border-radius:6px 0 0 6px;font-family:Verdana,Tahoma,Arial,sans-serif;font-size:11px;line-height:18px;color:#E6E0D0;\">\n            <span style=\"font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:13px;color:#FBF5E8;white-space:nowrap;\">A practice where <b style=\"color:#F1C55E;\">everyone</b> belongs.&nbsp;&nbsp;<span style=\"font-style:normal;font-family:Verdana,Tahoma,Arial,sans-serif;font-size:11px;color:#E6E0D0;\">|</span></span>\n            <span style=\"white-space:nowrap;\">&nbsp;Opening late 2027 &middot; Greater Phoenix</span>\n          </td>\n          <td width=\"1%\" valign=\"middle\" align=\"right\" style=\"background:#1F3A30;padding:8px 14px 8px 10px;border-radius:0 6px 6px 0;white-space:nowrap;\">\n            <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse:separate;\">\n              <tr>\n                <td align=\"center\" valign=\"middle\" style=\"background:#E8B33A;border-radius:10px;padding:2px 10px;line-height:15px;mso-line-height-rule:exactly;white-space:nowrap;\"><a href=\"https://kuilipahealth.com/#signup\" style=\"font-family:Verdana,Tahoma,Arial,sans-serif;font-size:11px;line-height:15px;font-weight:bold;color:#1C352C;text-decoration:none;white-space:nowrap;\">Notify&nbsp;me</a></td>\n              </tr>\n            </table>\n          </td>\n        </tr>\n      </table>\n    </td>\n  </tr>\n\n  <!-- Confidentiality notice -->\n  <tr>\n    <td colspan=\"2\" style=\"padding-top:10px;font-family:Verdana,Tahoma,Arial,sans-serif;font-size:10px;line-height:14px;color:#5F6E67;\">\n      CONFIDENTIALITY NOTICE: This email may contain confidential information, including protected health information. If you received it in error, please notify the sender and delete it. Please do not send personal health details by email.\n    </td>\n  </tr>\n</table>";
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function values(){
+  const name = $('name').value.trim() || 'Your Name';
+  const title = $('title').value.trim() || 'Your Title';
+  const email = $('email').value.trim() || 'name@kuilipahealth.com';
+  const ext = $('ext').value.replace(/\D/g,'');
+  return {name, title, email, ext};
+}
+function render(){
+  const v = values();
+  $('ext').value = $('ext').value.replace(/\D/g,'');
+  const html = TPL.replace('{{NAME}}', esc(v.name)).replace('{{TITLE}}', esc(v.title))
+    .split('{{EMAIL}}').join(esc(v.email))
+    .replace('{{TEL}}', v.ext ? 'tel:+16029052222,' + v.ext : 'tel:+16029052222')
+    .replace('{{EXT}}', v.ext ? ' ext. ' + v.ext : '');
+  $('sig').innerHTML = html;
+  $('titlewarn').style.display = /\b(nurse practitioner|NP|FNP|APRN)\b/i.test(v.title) && !/future/i.test(v.title) ? 'block' : 'none';
+  $('emailwarn').style.display = $('email').value.trim() && !/@kuilipahealth\.com$/i.test(v.email) ? 'block' : 'none';
+  return html;
+}
+['name','title','email','ext'].forEach(id => $(id).addEventListener('input', render));
+function say(m){ $('status').textContent = m; }
+$('copy').addEventListener('click', async () => {
+  const html = render();
+  try {
+    if (navigator.clipboard && window.ClipboardItem) {
+      await navigator.clipboard.write([new ClipboardItem({'text/html': new Blob([html],{type:'text/html'}), 'text/plain': new Blob([$('sig').innerText],{type:'text/plain'})})]);
+      say('Copied. Now paste it into your email app.'); return;
+    }
+  } catch(e) {}
+  try {
+    const r = document.createRange(); r.selectNodeContents($('sig'));
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    const ok = document.execCommand('copy'); s.removeAllRanges();
+    say(ok ? 'Copied. Now paste it into your email app.' : 'Copy was blocked. Select the preview and press Cmd/Ctrl+C.');
+  } catch(e) { say('Copy was blocked. Select the preview and press Cmd/Ctrl+C.'); }
+});
+$('dl').addEventListener('click', () => {
+  const v = values(); const html = render();
+  const doc = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Kui Lipa Health – Email Signature</title></head><body style="margin:0;padding:24px;background:#ffffff;">' + html + '</body></html>';
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([doc],{type:'text/html'}));
+  a.download = 'KLH_Email_Signature_' + v.name.replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'') + '.html';
+  document.body.appendChild(a); a.click(); a.remove();
+  say('Downloaded.');
+});
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-pressed', x===b));
+  document.querySelectorAll('.steps').forEach(s => s.classList.toggle('on', s.id === 't-' + b.dataset.t));
+}));
+render();
+</script>
+</body>
+</html>

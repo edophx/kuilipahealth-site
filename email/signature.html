@@ -23,6 +23,9 @@
   input{width:100%;font:inherit;font-size:16px;padding:9px 11px;border:1px solid #C9C2B0;border-radius:6px;color:var(--ink);background:#fff}
   input:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--band)}
   .hint{font-size:12px;color:var(--muted);margin-top:4px}
+  .addon{display:flex;align-items:stretch}
+  .addon input{border-radius:6px 0 0 6px;min-width:0;flex:1}
+  .addon span{display:flex;align-items:center;padding:0 11px;font-size:15px;color:var(--ink);background:#F3EEE2;border:1px solid #C9C2B0;border-left:0;border-radius:0 6px 6px 0;white-space:nowrap}
   .warn{font-size:12px;color:#8C4F37;margin-top:6px;display:none}
   .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
   button{font:inherit;font-weight:bold;font-size:14px;border:0;border-radius:20px;padding:10px 18px;cursor:pointer}
@@ -33,16 +36,12 @@
   .preview{background:#fff;border:1px dashed #C9C2B0;border-radius:8px;padding:20px;overflow-x:auto}
   ol{padding-left:20px;margin:8px 0 0}
   li{margin:6px 0}
-  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-  .tabs button{font-size:12px;padding:6px 12px;background:#F3EEE2;color:var(--ink)}
-  .tabs button[aria-pressed=true]{background:var(--band);color:var(--cream)}
-  .steps{display:none}.steps.on{display:block}
 </style>
 </head>
 <body>
 <header>
   <img src="https://kuilipahealth.com/email/klh-emblem.png" alt="">
-  <div><h1>Email Signature Generator</h1><p>Kui Lipa Health · for staff use</p></div>
+  <div><h1>Email Signature Generator</h1><p>Kui Lipa Health · <b style="letter-spacing:.04em;">FOR STAFF USE ONLY</b></p></div>
 </header>
 <main>
   <section class="card" aria-labelledby="f-h">
@@ -54,8 +53,8 @@
     <div class="hint">Use your official title. Clinical titles (RN, NP, FNP, MA) only once you're licensed or certified.</div>
     <div class="warn" id="titlewarn">Check this title: "Nurse Practitioner" and "NP" may only be used once licensed in Arizona. Until then, use "Future Family Nurse Practitioner".</div>
     <label for="email">Work email</label>
-    <input id="email" type="email" autocomplete="email" placeholder="name@kuilipahealth.com">
-    <div class="warn" id="emailwarn">Use your @kuilipahealth.com address.</div>
+    <div class="addon"><input id="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="e.g. maria" aria-describedby="email-sfx email-hint"><span id="email-sfx">@kuilipahealth.com</span></div>
+    <div class="hint" id="email-hint">Type only the part before the @. It's added for you.</div>
     <label for="ext">Extension <small>(optional)</small></label>
     <input id="ext" inputmode="numeric" maxlength="6" placeholder="e.g. 104">
     <div class="hint">Shown as "(602) 905-2222 ext. 104". Tapping it on a phone dials the extension automatically.</div>
@@ -72,25 +71,13 @@
       <div class="preview"><div id="sig"></div></div>
     </div>
     <div class="card" style="margin-top:20px">
-      <h2>3. Paste it into your email app</h2>
-      <div class="tabs" role="group" aria-label="Email app">
-        <button aria-pressed="true" data-t="gmail">Gmail</button>
-        <button aria-pressed="false" data-t="outlook">Outlook</button>
-        <button aria-pressed="false" data-t="apple">Apple Mail</button>
-      </div>
-      <div class="steps on" id="t-gmail"><ol>
+      <h2>3. Add it to Outlook</h2>
+      <ol>
         <li>Click <b>Copy signature</b>.</li>
-        <li>In Gmail, open <b>Settings (gear) › See all settings › General › Signature</b> and click <b>Create new</b>.</li>
-        <li>Paste with Cmd+V (Mac) or Ctrl+V (Windows), then set it as the default for new emails and replies.</li>
-        <li>Scroll down and click <b>Save Changes</b>.</li></ol></div>
-      <div class="steps" id="t-outlook"><ol>
-        <li>Click <b>Copy signature</b>.</li>
-        <li>In Outlook, open <b>Settings › Mail › Compose and reply › Email signature</b> (or File › Options › Mail › Signatures on Windows desktop) and create a new signature.</li>
-        <li>Paste with Cmd+V or Ctrl+V, choose it as the default for new messages, and save.</li></ol></div>
-      <div class="steps" id="t-apple"><ol>
-        <li>Click <b>Download .html</b> and open the file in Safari, then press Cmd+A and Cmd+C.</li>
-        <li>In Mail, open <b>Settings › Signatures</b>, pick your account, click <b>+</b>, and uncheck <b>Always match my default message font</b>.</li>
-        <li>Paste with Cmd+V. Close Settings to save.</li></ol></div>
+        <li>In Outlook, open <b>Settings › Mail › Compose and reply › Email signature</b>. In classic Outlook for Windows, use <b>File › Options › Mail › Signatures</b>.</li>
+        <li>Create a new signature, name it, and paste with Cmd+V (Mac) or Ctrl+V (Windows).</li>
+        <li>Choose it as the default for new messages and for replies/forwards, then click <b>Save</b>.</li>
+      </ol>
       <p class="hint" style="margin-top:12px">Menu names vary by app version. Install the signature on each device you send from. Questions: <a href="mailto:hello@kuilipahealth.com" style="color:var(--band)">hello@kuilipahealth.com</a></p>
     </div>
   </section>
@@ -102,20 +89,22 @@ const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',
 function values(){
   const name = $('name').value.trim() || 'Your Name';
   const title = $('title').value.trim() || 'Your Title';
-  const email = $('email').value.trim() || 'name@kuilipahealth.com';
+  const local = $('email').value.trim().toLowerCase().split('@')[0].replace(/[^a-z0-9._-]/g,'');
+  const email = (local || 'name') + '@kuilipahealth.com';
   const ext = $('ext').value.replace(/\D/g,'');
   return {name, title, email, ext};
 }
 function render(){
   const v = values();
   $('ext').value = $('ext').value.replace(/\D/g,'');
+  const raw = $('email').value, clean = raw.toLowerCase().split('@')[0].replace(/[^a-z0-9._-]/g,'');
+  if (raw !== clean) $('email').value = clean;
   const html = TPL.replace('{{NAME}}', esc(v.name)).replace('{{TITLE}}', esc(v.title))
     .split('{{EMAIL}}').join(esc(v.email))
     .replace('{{TEL}}', v.ext ? 'tel:+16029052222,' + v.ext : 'tel:+16029052222')
     .replace('{{EXT}}', v.ext ? ' ext. ' + v.ext : '');
   $('sig').innerHTML = html;
   $('titlewarn').style.display = /\b(nurse practitioner|NP|FNP|APRN)\b/i.test(v.title) && !/future/i.test(v.title) ? 'block' : 'none';
-  $('emailwarn').style.display = $('email').value.trim() && !/@kuilipahealth\.com$/i.test(v.email) ? 'block' : 'none';
   return html;
 }
 ['name','title','email','ext'].forEach(id => $(id).addEventListener('input', render));
@@ -144,10 +133,6 @@ $('dl').addEventListener('click', () => {
   document.body.appendChild(a); a.click(); a.remove();
   say('Downloaded.');
 });
-document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-pressed', x===b));
-  document.querySelectorAll('.steps').forEach(s => s.classList.toggle('on', s.id === 't-' + b.dataset.t));
-}));
 render();
 </script>
 </body>

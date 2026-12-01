@@ -27,6 +27,7 @@
   .addon input{border-radius:6px 0 0 6px;min-width:0;flex:1}
   .addon span{display:flex;align-items:center;padding:0 11px;font-size:15px;color:var(--ink);background:#F3EEE2;border:1px solid #C9C2B0;border-left:0;border-radius:0 6px 6px 0;white-space:nowrap}
   .warn{font-size:12px;color:#8C4F37;margin-top:6px;display:none}
+  .fix{font-size:12px;color:var(--band);font-weight:bold;margin-top:5px;display:none}
   .err{font-size:12px;color:#B3261E;font-weight:bold;margin-top:5px;display:none}
   input[aria-invalid=true]{border-color:#B3261E;background:#FFF6F5}
   .addon input[aria-invalid=true]+span{border-color:#B3261E}
@@ -52,20 +53,24 @@
     <h2 id="f-h">1. Enter your details</h2>
     <label for="name">Full name</label>
     <input id="name" autocomplete="name" placeholder="e.g. Jordan Ellis" aria-describedby="name-hint name-err">
-    <div class="hint" id="name-hint">First and last name. Each name starts with a capital letter, followed by lowercase letters. One space between names, none before or after.</div>
+    <div class="hint" id="name-hint">First and last name.</div>
+    <div class="fix" id="name-fix" aria-live="polite"></div>
     <div class="err" id="name-err" role="alert"></div>
     <label for="title">Job title</label>
     <input id="title" autocomplete="organization-title" placeholder="e.g. Patient Care Coordinator" aria-describedby="title-hint title-err">
-    <div class="hint" id="title-hint">Each word starts with a capital letter, followed by lowercase letters. One space between words, none before or after. Use your official title.</div>
+    <div class="hint" id="title-hint">Your official job title.</div>
+    <div class="fix" id="title-fix" aria-live="polite"></div>
     <div class="err" id="title-err" role="alert"></div>
     <div class="warn" id="titlewarn">Check this title: "Nurse Practitioner" and "NP" may only be used once licensed in Arizona. Until then, use "Future Family Nurse Practitioner".</div>
     <label for="email">Work email</label>
     <div class="addon"><input id="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="e.g. jordan" aria-describedby="email-sfx email-hint email-err"><span id="email-sfx">@kuilipahealth.com</span></div>
-    <div class="hint" id="email-hint">Lowercase letters only, no spaces. Type just the part before the @; it's added for you.</div>
+    <div class="hint" id="email-hint">Just the part before the @.</div>
+    <div class="fix" id="email-fix" aria-live="polite"></div>
     <div class="err" id="email-err" role="alert"></div>
     <label for="ext">Extension <small>(optional)</small></label>
     <input id="ext" inputmode="numeric" maxlength="6" placeholder="e.g. 104" aria-describedby="ext-hint ext-err">
-    <div class="hint" id="ext-hint">Numbers only, no spaces. Shown as "(602) 905-2222 ext. 104"; tapping it on a phone dials the extension.</div>
+    <div class="hint" id="ext-hint">Numbers only.</div>
+    <div class="fix" id="ext-fix" aria-live="polite"></div>
     <div class="err" id="ext-err" role="alert"></div>
     <div class="row">
       <button class="primary" id="copy">Copy signature</button>
@@ -96,52 +101,62 @@
 const TPL = "<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" width=\"560\" style=\"border-collapse:collapse;width:100%;max-width:560px;font-family:Verdana,Tahoma,Arial,sans-serif;color:#1C352C;\">\n  <tr>\n    <!-- Emblem: left edge lines up with the band; 18px gap to the gold bar -->\n    <td width=\"32%\" valign=\"top\" align=\"left\" style=\"width:32%;max-width:178px;padding:4px 18px 0 0;\">\n      <a href=\"https://kuilipahealth.com/\" style=\"text-decoration:none;\"><img src=\"https://kuilipahealth.com/email/klh-emblem.png\" width=\"160\" height=\"160\" alt=\"Kui Lipa Health\" style=\"display:block;width:100%;max-width:160px;height:auto;border:0;\"></a>\n    </td>\n    <!-- Details, with the gold bar as a left border -->\n    <td valign=\"middle\" style=\"padding:2px 0 2px 18px;border-left:3px solid #E8B33A;font-family:Verdana,Tahoma,Arial,sans-serif;\">\n      <div style=\"font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:23px;font-weight:bold;color:#1C352C;\">{{NAME}}</div>\n      <div style=\"font-size:12px;line-height:17px;font-weight:bold;color:#A8664C;padding-top:2px;\">{{TITLE}}</div>\n      <div style=\"font-size:12px;line-height:17px;color:#1C352C;padding-top:5px;font-weight:bold;\"><a href=\"https://kuilipahealth.com/\" style=\"color:#1C352C;text-decoration:none;font-weight:bold;\">Kui Lipa Health</a> &middot; Family Care</div>\n      <div style=\"padding-top:5px;font-family:Verdana,Tahoma,Arial,sans-serif;font-size:12px;line-height:22px;color:#1C352C;\">\n        <span style=\"display:inline-block;white-space:nowrap;margin:1px 16px 1px 0;\"><img src=\"https://kuilipahealth.com/email/icon-phone.png\" width=\"18\" height=\"18\" alt=\"Main\" style=\"display:inline-block;width:18px;height:18px;border:0;vertical-align:middle;\">&nbsp;&nbsp;<span style=\"vertical-align:middle;\"><a href=\"{{TEL}}\" style=\"color:#1C352C;text-decoration:none;\">(602) 905-2222{{EXT}}</a></span></span><span style=\"display:inline-block;white-space:nowrap;margin:1px 16px 1px 0;\"><img src=\"https://kuilipahealth.com/email/icon-fax.png\" width=\"18\" height=\"18\" alt=\"Fax\" style=\"display:inline-block;width:18px;height:18px;border:0;vertical-align:middle;\">&nbsp;&nbsp;<span style=\"vertical-align:middle;\"><span style=\"color:#4E6058;\">(602) 905-7777</span></span></span><br>\n        <span style=\"display:inline-block;white-space:nowrap;margin:1px 16px 1px 0;\"><img src=\"https://kuilipahealth.com/email/icon-email.png\" width=\"18\" height=\"18\" alt=\"Email\" style=\"display:inline-block;width:18px;height:18px;border:0;vertical-align:middle;\">&nbsp;&nbsp;<span style=\"vertical-align:middle;\"><a href=\"mailto:{{EMAIL}}\" style=\"color:#1C352C;text-decoration:none;\">{{EMAIL}}</a></span></span><br>\n        <span style=\"display:inline-block;white-space:nowrap;margin:1px 16px 1px 0;\"><img src=\"https://kuilipahealth.com/email/icon-web.png\" width=\"18\" height=\"18\" alt=\"Website\" style=\"display:inline-block;width:18px;height:18px;border:0;vertical-align:middle;\">&nbsp;&nbsp;<span style=\"vertical-align:middle;\"><a href=\"https://kuilipahealth.com/\" style=\"color:#1C352C;text-decoration:none;\">kuilipahealth.com</a></span></span>\n      </div>\n      <div style=\"font-size:11px;line-height:16px;color:#1C352C;padding-top:8px;\"><a href=\"https://www.facebook.com/kuilipahealth\" style=\"color:#1C352C;text-decoration:none;font-weight:bold;\">Facebook</a> <span style=\"color:#9AA8A1;\">&middot;</span> <a href=\"https://www.instagram.com/kuilipahealth/\" style=\"color:#1C352C;text-decoration:none;font-weight:bold;\">Instagram</a> <span style=\"color:#9AA8A1;\">&middot;</span> <a href=\"https://www.tiktok.com/@kuilipahealth\" style=\"color:#1C352C;text-decoration:none;font-weight:bold;\">TikTok</a> <span style=\"color:#9AA8A1;\">&middot;</span> <a href=\"https://www.youtube.com/@kuilipahealth\" style=\"color:#1C352C;text-decoration:none;font-weight:bold;\">YouTube</a> <span style=\"color:#9AA8A1;\">&middot;</span> <a href=\"https://www.threads.com/@kuilipahealth\" style=\"color:#1C352C;text-decoration:none;font-weight:bold;\">Threads</a></div>\n    </td>\n  </tr>\n\n  <!-- Tagline band: one line on desktop; text wraps before the button on narrow phone screens -->\n  <tr>\n    <td colspan=\"2\" style=\"padding-top:14px;\">\n      <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" width=\"100%\" style=\"border-collapse:collapse;width:100%;\">\n        <tr>\n          <td valign=\"middle\" style=\"background:#1F3A30;padding:8px 0 8px 14px;border-radius:6px 0 0 6px;font-family:Verdana,Tahoma,Arial,sans-serif;font-size:11px;line-height:18px;color:#E6E0D0;\">\n            <span style=\"font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:13px;color:#FBF5E8;white-space:nowrap;\">A practice where <b style=\"color:#F1C55E;\">everyone</b> belongs.&nbsp;&nbsp;<span style=\"font-style:normal;font-family:Verdana,Tahoma,Arial,sans-serif;font-size:11px;color:#E6E0D0;\">|</span></span>\n            <span style=\"white-space:nowrap;\">&nbsp;Opening early 2028 &middot; Greater Phoenix</span>\n          </td>\n          <td width=\"1%\" valign=\"middle\" align=\"right\" style=\"background:#1F3A30;padding:8px 14px 8px 10px;border-radius:0 6px 6px 0;white-space:nowrap;\">\n            <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse:separate;\">\n              <tr>\n                <td align=\"center\" valign=\"middle\" style=\"background:#E8B33A;border-radius:10px;padding:2px 10px;line-height:15px;mso-line-height-rule:exactly;white-space:nowrap;\"><a href=\"https://kuilipahealth.com/#signup\" style=\"font-family:Verdana,Tahoma,Arial,sans-serif;font-size:11px;line-height:15px;font-weight:bold;color:#1C352C;text-decoration:none;white-space:nowrap;\">Notify&nbsp;me</a></td>\n              </tr>\n            </table>\n          </td>\n        </tr>\n      </table>\n    </td>\n  </tr>\n\n  <!-- Confidentiality notice -->\n  <tr>\n    <td colspan=\"2\" style=\"padding-top:10px;font-family:Verdana,Tahoma,Arial,sans-serif;font-size:10px;line-height:14px;color:#5F6E67;\">\n      CONFIDENTIALITY NOTICE: This email may contain confidential information, including protected health information. If you received it in error, please notify the sender and delete it. Please do not send personal health details by email.\n    </td>\n  </tr>\n</table>";
 const $ = id => document.getElementById(id);
 const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const PART = "(?:\\p{Lu}['’])?\\p{Lu}\\p{Ll}+";
-const WORD = PART + "(?:-" + PART + ")*";
-const RX = {
-  name: new RegExp("^" + WORD + "(?: " + WORD + ")+$", "u"),
-  title: new RegExp("^" + WORD + "(?: (?:&|" + WORD + "))*$", "u"),
-  email: /^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$/,
-  ext: /^\d{1,6}$/
-};
+const SMALL = new Set(['a','an','and','as','at','by','for','in','of','on','or','the','to','with']);
+const ACRONYMS = new Set(['RN','LPN','LVN','NP','FNP','APRN','PA','MA','CMA','CNA','MD','DO','BSN','MSN','DNP','LCSW','LPC','IT','HR','CEO','COO','CFO','CMO','CNO','PR','EHR']);
+const tidy = v => v.replace(/\s+/g, ' ').trim();
+function capWord(w){
+  // capitalize each part of a hyphenated word, and the letter after O' / D' style prefixes
+  return w.split('-').map(part => {
+    const lower = part.toLocaleLowerCase();
+    const m = lower.match(/^(\p{L})(['’])(\p{L}.*)$/u);
+    if (m) return m[1].toLocaleUpperCase() + m[2] + m[3].charAt(0).toLocaleUpperCase() + m[3].slice(1);
+    return lower.charAt(0).toLocaleUpperCase() + lower.slice(1);
+  }).join('-');
+}
+function smartCase(v, isTitle){
+  const letters = v.replace(/[^\p{L}]/gu, '');
+  // mixed capitals (McDonald, LaToya, RN Care Manager) were typed on purpose: keep them
+  if (letters && letters !== letters.toLocaleLowerCase() && letters !== letters.toLocaleUpperCase()) return v;
+  return v.split(' ').map((w, i) => {
+    if (w === '&') return w;
+    if (isTitle && ACRONYMS.has(w.toUpperCase())) return w.toUpperCase();
+    if (isTitle && i > 0 && SMALL.has(w.toLowerCase())) return w.toLowerCase();
+    return capWord(w);
+  }).join(' ');
+}
+function fix(id){
+  const raw = $(id).value;
+  if (id === 'name') return smartCase(tidy(raw), false);
+  if (id === 'title') return smartCase(tidy(raw), true);
+  if (id === 'email') return raw.toLowerCase().split('@')[0].replace(/[^a-z0-9._-]/g, '').replace(/^[._-]+|[._-]+$/g, '').replace(/([._-])[._-]+/g, '$1');
+  if (id === 'ext') return raw.replace(/\D/g, '').slice(0, 6);
+}
 function check(id, show){
-  const v = $(id).value;
-  const isText = (id === 'name' || id === 'title');
-  const unit = id === 'name' ? 'names' : 'words';
+  const raw = $(id).value, v = fix(id);
   let msg = '';
-  if (!v) { if (id !== 'ext' && show) msg = 'Required.'; }
-  else if (!v.trim()) msg = id === 'ext' ? 'No spaces allowed. Numbers only (e.g. 104).' : 'Required. Remove the spaces and type your entry.';
-  else if (!isText && /\s/.test(v)) msg = 'No spaces allowed (before, in between or after).';
-  else if (isText && /^\s/.test(v)) msg = 'Remove the extra space at the start.';
-  else if (isText && /\s$/.test(v)) msg = 'Remove the extra space at the end.';
-  else if (isText && /\s{2,}/.test(v)) msg = 'Use only one space between ' + unit + '.';
-  else if (isText && /[^\S ]/.test(v)) msg = 'Use regular single spaces between ' + unit + '.';
-  else if (id === 'name' && !RX.name.test(v)) {
-    msg = !/ /.test(v) ? 'Enter first and last name (e.g. Jordan Ellis).'
-        : 'Each name must start with a capital letter followed by lowercase letters (e.g. Jordan Ellis).';
-  }
-  else if (id === 'title' && !RX.title.test(v)) msg = 'Each word must start with a capital letter followed by lowercase letters (e.g. Patient Care Coordinator).';
-  else if (id === 'email' && !RX.email.test(v)) {
-    msg = /@/.test(v) ? 'Type only the part before the @ (e.g. jordan).'
-        : /[A-Z]/.test(v) ? 'Use lowercase letters only (e.g. jordan).'
-        : 'Use lowercase letters only. Numbers, dots, dashes or underscores may go between letters.';
-  }
-  else if (id === 'ext' && !RX.ext.test(v)) msg = 'Numbers only (e.g. 104).';
+  if (!v) { if (id === 'ext') { if (raw.trim()) msg = 'Numbers only.'; } else if (show) msg = 'Required.'; }
+  else if (id === 'name' && !/ /.test(v)) msg = 'Enter first and last name.';
+  else if (id === 'name' && /[^\p{L}' ’-]/u.test(v)) msg = 'Letters only.';
   $(id + '-err').textContent = msg;
   $(id + '-err').style.display = msg ? 'block' : 'none';
   $(id).setAttribute('aria-invalid', msg ? 'true' : 'false');
+  // tell the person how it will appear when it was corrected
+  const shown = id === 'email' ? v + '@kuilipahealth.com' : id === 'ext' ? 'ext. ' + v : v;
+  const changed = v && raw !== v;
+  $(id + '-fix').textContent = changed && !msg ? 'Shown as: ' + shown : '';
+  $(id + '-fix').style.display = changed && !msg ? 'block' : 'none';
   return !msg;
 }
 function validate(showRequired){
   return ['name','title','email','ext'].map(id => check(id, showRequired)).every(Boolean);
 }
 function values(){
-  const n = $('name').value, t = $('title').value, e = $('email').value, x = $('ext').value;
+  const okName = check('name', false) && fix('name');
   return {
-    name: RX.name.test(n) ? n : 'Your Name',
-    title: RX.title.test(t) ? t : 'Your Title',
-    email: (RX.email.test(e) ? e : 'name') + '@kuilipahealth.com',
-    ext: RX.ext.test(x) ? x : ''
+    name: okName ? fix('name') : 'Your Name',
+    title: fix('title') || 'Your Title',
+    email: (fix('email') || 'name') + '@kuilipahealth.com',
+    ext: fix('ext')
   };
 }
 function render(){
@@ -156,7 +171,7 @@ function render(){
 }
 ['name','title','email','ext'].forEach(id => $(id).addEventListener('input', () => { check(id, false); render(); say(''); }));
 function say(m, bad){ $('status').textContent = m; $('status').classList.toggle('bad', !!bad); }
-function ready(){ if (validate(true)) return true; say('Please fix the highlighted fields first.', true); const first = document.querySelector('input[aria-invalid=true]'); if (first) first.focus(); return false; }
+function ready(){ if (validate(true)) return true; say('Please complete the highlighted fields first.', true); const first = document.querySelector('input[aria-invalid=true]'); if (first) first.focus(); return false; }
 $('copy').addEventListener('click', async () => {
   if (!ready()) return;
   const html = render();

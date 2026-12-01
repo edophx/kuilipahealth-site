@@ -220,19 +220,19 @@ footer{background:var(--foot);border-top:1px solid var(--line);padding:56px 0 ca
 .flogo{display:inline-block;line-height:0;border-radius:8px}
 .flogo img{width:150px;height:auto}
 .fcol p{margin-top:12px;color:var(--muted)}
-footer .phones{display:grid;grid-template-columns:minmax(0,max-content);max-width:100%;gap:10px;justify-content:start}
+footer .phones{display:flex;flex-direction:column;align-items:center;width:max-content;max-width:100%;gap:10px;margin-inline:auto}
 footer .fcol{min-width:0;max-width:100%}
-@media (max-width:759px){footer .phones{justify-content:center}}
-footer .phones>.cp{display:grid;grid-template-columns:18px 2.9em minmax(0,12.4em);justify-content:center;align-items:center;column-gap:9px;min-height:46px;padding:6px 20px;border-radius:999px;text-decoration:none;color:var(--cream);background:rgba(244,236,218,.06);border:1px solid rgba(244,236,218,.35);white-space:nowrap;transition:all .2s}
-footer .phones .kind{display:block;text-align:left!important;justify-self:start}
+
+footer .phones>.cp{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;max-width:100%;min-height:48px;padding:0 24px;border-radius:999px;text-decoration:none;color:var(--cream);background:rgba(244,236,218,.06);border:1px solid rgba(244,236,218,.35);white-space:nowrap;transition:all .2s;box-sizing:border-box}
+footer .phones .kind{display:block;flex:none}
 footer .phones>.cp{text-align:left}
 footer .phones .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;min-width:0;white-space:normal;overflow-wrap:anywhere}
 footer .phones .num.mail{font-variant-numeric:normal;font-feature-settings:normal}
-@media (max-width:374px){footer .phones>.cp{font-size:.82rem;padding:0 16px}footer .phones .num.mail{white-space:normal;overflow-wrap:anywhere}}
+@media (max-width:374px){footer .phones>.cp{font-size:.82rem;padding:0 20px}footer .phones .num.mail{white-space:normal;overflow-wrap:anywhere}}
 footer .phones>a.cp:focus-visible{background:var(--gold);border-color:var(--gold);color:var(--ink)}@media (hover:hover) and (pointer:fine){footer .phones>a.cp:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}}
 footer .phones .cp a,footer .phones .cp a:link,footer .phones .cp a:visited{all:unset;display:inline;color:inherit;font:inherit;pointer-events:none;-webkit-touch-callout:none}
-footer .phones>.cp>svg{display:block;width:18px;height:18px;flex:none;justify-self:center}
-footer .phones .kind{font-weight:600}footer .fcontact{width:fit-content;max-width:100%}footer .email-note{width:0;min-width:100%;margin:12px 0 0;font-size:.82rem;line-height:1.45;color:var(--muted);text-align:center;text-wrap:balance;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.flinks{list-style:none;display:grid;gap:4px}
+footer .phones>.cp>svg{display:block;width:18px;height:18px;flex:none}
+footer .phones .kind{font-weight:600}footer .fcontact{width:fit-content;max-width:100%;margin-inline:auto}footer .email-note{width:0;min-width:100%;margin:12px 0 0;font-size:.82rem;line-height:1.45;color:var(--muted);text-align:center;text-wrap:balance;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.flinks{list-style:none;display:grid;gap:4px}
 .flinks a{display:inline-flex;align-items:center;min-height:44px;color:var(--cream);font-weight:400;text-decoration:none;transition:color .2s}
 .flinks a:focus-visible{color:var(--gold)}@media (hover:hover) and (pointer:fine){.flinks a:hover{color:var(--gold)}}
 .flinks.pages{gap:0}

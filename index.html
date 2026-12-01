@@ -34,12 +34,15 @@
 </script>
 <link rel="preload" href="poppins-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="literata-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Poppins;font-style:normal;font-weight:400;font-display:swap;src:url("poppins-400.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Poppins;font-style:normal;font-weight:500;font-display:swap;src:url("poppins-500.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Poppins;font-style:normal;font-weight:600;font-display:swap;src:url("poppins-600.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Literata;font-style:normal;font-weight:500 600;font-display:swap;src:url("literata-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Literata;font-style:normal;font-weight:500 600;font-display:swap;src:url("literata-latin-ext.woff2?v=2") format("woff2");unicode-range:U+0106-0107}
+@font-face{font-family:Literata;font-style:italic;font-weight:400 600;font-display:swap;src:url("literata-italic-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Literata;font-style:italic;font-weight:400 600;font-display:swap;src:url("literata-italic-latin-ext.woff2") format("woff2");unicode-range:U+0106-0107}
 html{-webkit-tap-highlight-color:transparent}
 a,button,summary,input,label{-webkit-tap-highlight-color:transparent}
 
@@ -128,8 +131,11 @@ main:focus{outline:none}
 .badge{display:inline-block;padding:7px 16px;border-radius:999px;font-size:.82rem;font-weight:500;color:var(--cream);background:rgba(244,236,218,.10);border:1px solid var(--line);margin-bottom:20px}
 .hero h1{font-size:clamp(2.2rem,4.4vw,3.3rem);margin-bottom:16px}
 .hero .lead{font-size:clamp(1.05rem,1.6vw,1.2rem);color:var(--text);margin:0 0 10px;max-width:36em}
-.hero .lead-sub{font-size:clamp(1.05rem,1.6vw,1.2rem);color:var(--text);margin:0 0 28px}
+.hero .lead-sub{font-family:Literata,Georgia,serif;font-style:italic;font-weight:400;font-synthesis:none;font-size:clamp(1.05rem,1.6vw,1.2rem);color:var(--text);margin:0 0 28px}
 .hero .lead-sub b{color:var(--cream);font-weight:600}
+.gold-word{color:var(--gold2);font-weight:600}
+.hero .lead-sub b .gold-word{color:var(--gold2);font-weight:600}
+.join .side .big b,.join .side .big .gold-word{color:var(--gold2);font-weight:600}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
 .checks{list-style:none;display:grid;gap:10px}
 .checks li{display:flex;align-items:center;gap:12px;font-weight:500;color:var(--cream)}
@@ -183,7 +189,7 @@ main:focus{outline:none}
 /* signup */
 .join .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(28px,5vw,72px);align-items:center}
 @media (max-width:859px){.join .wrap{grid-template-columns:1fr}}
-.join .side .big{margin-bottom:18px}
+.join .side .big{margin-bottom:18px;font-style:italic;font-synthesis:none}
 .join .side p{color:var(--text);max-width:44ch}
 .join .side p.big{color:var(--cream)}
 .join .side .ctas{margin:22px 0 0}
@@ -277,7 +283,7 @@ footer .phones .kind{font-weight:600}footer .fcontact{width:fit-content;max-widt
 <span class="badge">Opening early 2028 &middot; Greater Phoenix</span>
 <h1 id="hero-h">Rooted in diversity,<br> growing together.</h1>
 <p class="lead">LGBTQ+ affirming family and primary care in Greater Phoenix, opening early 2028.</p>
-<p class="lead-sub">A practice where <b>everyone</b> belongs.</p>
+<p class="lead-sub">A practice where <b><span class="gold-word">everyone</span></b> belongs.</p>
 <div class="ctas"><a class="btn gold" href="#signup">Notify me</a><a class="btn ghost" href="tel:+16029052222" aria-label="Call Kui Lipa Health at (602) 905-2222"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M19.95 21q-3.125 0-6.175-1.362t-5.55-3.863t-3.862-5.55T3 4.05q0-.45.3-.75t.75-.3H8.1q.35 0 .625.238t.325.562l.65 3.5q.05.4-.025.675T9.4 8.45L6.975 10.9q.5.925 1.187 1.787t1.513 1.663q.775.775 1.625 1.438T13.1 17l2.35-2.35q.225-.225.588-.337t.712-.063l3.45.7q.35.1.575.363T21 15.9v4.05q0 .45-.3.75t-.75.3M6.025 9l1.65-1.65L7.25 5H5.025q.125 1.025.35 2.025T6.025 9m8.95 8.95q.975.425 1.988.675T19 18.95v-2.2l-2.35-.475zm0 0"/></svg><span class="call"><span class="callw">Call</span><span class="callnum">(602) 905-2222</span></span></a></div>
 <ul class="checks"><li><svg viewBox="0 0 22 22" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="10" fill="#E8B33A"/><path d="M6.3 11.4l3.1 3 6.3-6.6" stroke="#1C352C" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Care for the whole family</span></li><li><svg viewBox="0 0 22 22" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="10" fill="#E8B33A"/><path d="M6.3 11.4l3.1 3 6.3-6.6" stroke="#1C352C" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LGBTQ+ affirming, always</span></li><li><svg viewBox="0 0 22 22" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="10" fill="#E8B33A"/><path d="M6.3 11.4l3.1 3 6.3-6.6" stroke="#1C352C" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Unhurried visits, every&nbsp;time</span></li></ul>
 </div>
@@ -315,7 +321,7 @@ footer .phones .kind{font-weight:600}footer .fcontact{width:fit-content;max-widt
 </div></section>
 <section class="band b join" id="signup" aria-label="Get notified"><div class="wrap">
 <div class="side">
-<p class="big">A practice where <b>everyone</b> belongs.</p>
+<p class="big">A practice where <b><span class="gold-word">everyone</span></b> belongs.</p>
     <nav class="social" aria-label="Contact and social media">
     <a href="https://www.facebook.com/kuilipahealth" target="_blank" rel="noopener" aria-label="Facebook"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="translate(12 12) scale(1.18) translate(-12 -12)"><path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3"/></g></svg></span><span class="lbl">Facebook</span></a>
     <a href="https://www.instagram.com/kuilipahealth/" target="_blank" rel="noopener" aria-label="Instagram"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10"/><path d="M8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 0 0 -7 0"/><path d="M17 7v.01"/></svg></span><span class="lbl">Instagram</span></a>

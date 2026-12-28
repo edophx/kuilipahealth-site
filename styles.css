@@ -655,6 +655,14 @@ h3 {
   color: var(--muted);
 }
 
+@media (min-width: 961px) {
+  .name-grid .couple-photo-frame,
+  .name-grid .quote-card {
+    width: 90%;
+    margin-inline: auto;
+  }
+}
+
 /* Services Section */
 .section-head {
   max-width: 44rem;

@@ -264,7 +264,7 @@ main:focus { outline: none; }
 
 .main-nav a:hover,
 .main-nav a:focus-visible {
-  color: #FFFFFF;
+  color: #E8B33A;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -316,11 +316,11 @@ main:focus { outline: none; }
 
 .eyebrow {
   display: block;
-  font-size: 0.78rem;
+  font-size: 1rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #8C6200;
+  color: #E8B33A;
   margin: 0 0 0.65rem;
 }
 
@@ -468,12 +468,13 @@ h3 {
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  transition: background 0.15s ease;
+  transition: background 0.15s ease, color 0.15s ease;
 }
 
 .btn-dark:hover,
 .btn-dark:focus-visible {
-  background: var(--forest-deep);
+  background: #E8B33A;
+  color: var(--gold-ink);
 }
 
 .hero-note {
@@ -509,8 +510,9 @@ h3 {
 .emblem-caption {
   margin: 1rem 0 0;
   font-family: "Literata", Georgia, serif;
-  font-size: 0.95rem;
-  color: var(--muted);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--ink);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -595,13 +597,20 @@ h3 {
   font-size: 0.94rem;
   text-decoration: none;
   background: transparent;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .btn-outline:hover,
 .btn-outline:focus-visible {
   background: var(--forest);
   color: #FFFFFF;
+}
+
+.name-grid .btn-outline:hover,
+.name-grid .btn-outline:focus-visible {
+  background: #E8B33A;
+  border-color: #E8B33A;
+  color: var(--gold-ink);
 }
 
 .couple-photo-frame {
@@ -644,6 +653,14 @@ h3 {
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--muted);
+}
+
+@media (min-width: 961px) {
+  .name-grid .couple-photo-frame,
+  .name-grid .quote-card {
+    width: 90%;
+    margin-inline: auto;
+  }
 }
 
 /* Services Section */
@@ -1048,7 +1065,8 @@ h3 {
 
 .hero-kit .formkit-submit:hover,
 .hero-kit .formkit-submit:focus-visible {
-  background: var(--forest-deep) !important;
+  background: #E8B33A !important;
+  color: var(--gold-ink) !important;
 }
 
 .signup-kit .formkit-submit:hover,

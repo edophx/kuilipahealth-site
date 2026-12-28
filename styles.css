@@ -299,6 +299,14 @@ main:focus { outline: none; }
   cursor: pointer;
   padding: 0;
   flex: 0 0 auto;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.menu-btn:hover,
+.menu-btn:focus-visible {
+  background: #E8B33A;
+  border-color: #E8B33A;
+  color: var(--gold-ink);
 }
 
 .menu-btn:focus-visible {
@@ -602,8 +610,9 @@ h3 {
 
 .btn-outline:hover,
 .btn-outline:focus-visible {
-  background: var(--forest);
-  color: #FFFFFF;
+  background: #E8B33A;
+  border-color: #E8B33A;
+  color: var(--gold-ink);
 }
 
 .name-grid .btn-outline:hover,
@@ -826,6 +835,23 @@ h3 {
   justify-content: space-between;
   gap: 1rem;
   overflow-wrap: anywhere;
+  border-radius: var(--radius-sm);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.faq-item[open] summary {
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+
+.faq-item summary:hover,
+.faq-item summary:focus-visible {
+  background: #E8B33A;
+  color: var(--gold-ink);
+}
+
+.faq-item summary:hover::after,
+.faq-item summary:focus-visible::after {
+  color: var(--gold-ink);
 }
 
 .faq-item summary::-webkit-details-marker { display: none; }
@@ -927,7 +953,10 @@ h3 {
   text-underline-offset: 3px;
 }
 
-.signup-privacy:hover { color: #FFFFFF; }
+.signup-privacy:hover,
+.signup-privacy:focus-visible {
+  color: #E8B33A;
+}
 
 /* Kit embeds, restyled to the approved forms. Guard modals stay Kit's. */
 .hero-kit .formkit-form,
@@ -1358,6 +1387,11 @@ h3 {
   font-weight: 500;
   text-underline-offset: 3px;
   overflow-wrap: anywhere;
+}
+
+.legal-doc a:hover,
+.legal-doc a:focus-visible {
+  color: #E8B33A;
 }
 
 .back-link {

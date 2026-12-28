@@ -327,13 +327,18 @@ main:focus { outline: none; }
 .band-white { background: var(--bg-white); }
 
 .eyebrow {
-  display: block;
-  font-size: 1rem;
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  background: #E8B33A;
+  color: #1C2319;
+  font-size: 0.9rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #E8B33A;
-  margin: 0 0 0.65rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  margin: 0 0 0.9rem;
 }
 
 h1, h2, h3 {
@@ -591,7 +596,7 @@ h3 {
 }
 
 .mv-block .eyebrow {
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.5rem;
 }
 
 .mv-block p {

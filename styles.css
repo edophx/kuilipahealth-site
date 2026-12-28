@@ -423,11 +423,15 @@ h3 {
   font-weight: 600;
 }
 
+.hero-kit,
+.hero-form {
+  max-width: 490px;
+}
+
 .hero-form {
   display: flex;
   flex-wrap: wrap;
   gap: 0.65rem;
-  max-width: 490px;
 }
 
 .hero-form input[type="email"] {
@@ -848,11 +852,15 @@ h3 {
   margin-bottom: 1.5rem;
 }
 
+.signup-kit,
+.signup-form {
+  max-width: 480px;
+  margin-inline: auto;
+}
+
 .signup-form {
   display: grid;
   gap: 0.8rem;
-  max-width: 480px;
-  margin-inline: auto;
 }
 
 .signup-form input[type="email"] {
@@ -904,12 +912,179 @@ h3 {
 
 .signup-privacy:hover { color: #FFFFFF; }
 
-.signup-card .form-status {
-  color: #FCE29F;
+/* Kit embeds, restyled to the approved forms. Guard modals stay Kit's. */
+.hero-kit .formkit-form,
+.signup-kit .formkit-form {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  overflow: visible !important;
+  margin: 0 !important;
 }
 
-.signup-card .form-status.is-error { color: #F8C9C0; }
-.signup-card .form-status.is-success { color: #FCE29F; }
+.hero-kit .formkit-background,
+.signup-kit .formkit-background,
+.hero-kit .formkit-header,
+.signup-kit .formkit-header,
+.hero-kit .formkit-disclaimer,
+.signup-kit .formkit-disclaimer,
+.hero-kit .formkit-powered-by-convertkit-container,
+.signup-kit .formkit-powered-by-convertkit-container {
+  display: none !important;
+}
+
+.hero-kit .formkit-column,
+.signup-kit .formkit-column {
+  padding: 0 !important;
+}
+
+.hero-kit [data-style="full"],
+.signup-kit [data-style="full"] {
+  display: block !important;
+}
+
+.hero-kit .formkit-fields {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: stretch;
+}
+
+.hero-kit .formkit-field {
+  flex: 1 1 240px;
+  margin: 0 !important;
+  min-width: 0;
+}
+
+.signup-kit .formkit-fields {
+  display: grid !important;
+  gap: 0.8rem;
+}
+
+.signup-kit .formkit-field {
+  margin: 0 !important;
+}
+
+.hero-kit .formkit-input,
+.signup-kit .formkit-input {
+  width: 100% !important;
+  font-family: "Poppins", system-ui, sans-serif !important;
+  font-size: 0.95rem !important;
+  color: var(--ink) !important;
+  background: #FFFFFF !important;
+  box-shadow: none !important;
+}
+
+.hero-kit .formkit-input {
+  padding: 0.85rem 1.2rem !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(31, 58, 48, 0.22) !important;
+}
+
+.signup-kit .formkit-input {
+  padding: 0.95rem 1.25rem !important;
+  border-radius: 999px !important;
+  border: 2px solid transparent !important;
+  font-size: 0.97rem !important;
+}
+
+.hero-kit .formkit-input::placeholder,
+.signup-kit .formkit-input::placeholder {
+  color: #6B7B74 !important;
+  opacity: 1 !important;
+}
+
+.hero-kit .formkit-input:focus {
+  outline: 2px solid var(--forest) !important;
+  outline-offset: 1px;
+  border-color: var(--forest) !important;
+}
+
+.signup-kit .formkit-input:focus {
+  outline: none !important;
+  border-color: var(--gold) !important;
+}
+
+.hero-kit .formkit-submit,
+.signup-kit .formkit-submit {
+  border: 0 !important;
+  border-radius: 999px !important;
+  font-family: "Poppins", system-ui, sans-serif !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  margin: 0 !important;
+}
+
+.hero-kit .formkit-submit {
+  background: var(--forest) !important;
+  color: #FFFFFF !important;
+  padding: 0 !important;
+  flex: 0 0 auto;
+  width: auto !important;
+  margin-top: 0 !important;
+}
+
+.signup-kit .formkit-submit {
+  background: var(--gold) !important;
+  color: var(--gold-ink) !important;
+  width: 100% !important;
+  padding: 0 !important;
+}
+
+.hero-kit .formkit-submit > span,
+.signup-kit .formkit-submit > span {
+  display: block;
+  padding: 0.85rem 1.65rem !important;
+  background: transparent !important;
+}
+
+.signup-kit .formkit-submit > span {
+  padding: 0.95rem 1.5rem !important;
+  font-size: 1rem;
+}
+
+.hero-kit .formkit-submit:hover,
+.hero-kit .formkit-submit:focus-visible {
+  background: var(--forest-deep) !important;
+}
+
+.signup-kit .formkit-submit:hover,
+.signup-kit .formkit-submit:focus-visible {
+  background: var(--gold-hover) !important;
+}
+
+.hero-kit .formkit-alert,
+.signup-kit .formkit-alert {
+  margin: 0.75rem 0 0 !important;
+  border-radius: 12px !important;
+  font-size: 0.9rem !important;
+}
+
+.signup-kit .formkit-alert-success {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  color: #FCE29F !important;
+}
+
+.signup-kit .formkit-alert-error {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: #F8C9C0 !important;
+  color: #F8C9C0 !important;
+}
+
+@media (max-width: 600px) {
+  .hero-kit .formkit-fields {
+    flex-direction: column;
+  }
+  .hero-kit .formkit-field,
+  .hero-kit .formkit-submit {
+    width: 100% !important;
+    flex: none;
+  }
+}
 
 /* Footer */
 .site-footer {

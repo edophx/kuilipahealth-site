@@ -1192,6 +1192,11 @@ h3 {
   text-underline-offset: 3px;
 }
 
+.footer-contact a:hover,
+.footer-contact a:focus-visible {
+  color: #E8B33A;
+}
+
 .footer-disclaimer {
   margin: 1rem 0 0;
   font-size: 0.86rem;
@@ -1215,7 +1220,7 @@ h3 {
 
 .footer-links a:hover,
 .footer-links a:focus-visible {
-  color: #FFFFFF;
+  color: #E8B33A;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -1232,6 +1237,11 @@ h3 {
 .footer-bottom a {
   color: rgba(255, 255, 255, 0.9);
   text-underline-offset: 3px;
+}
+
+.footer-bottom a:hover,
+.footer-bottom a:focus-visible {
+  color: #E8B33A;
 }
 
 /* Subpages: Our Story & Privacy */

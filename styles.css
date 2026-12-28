@@ -302,16 +302,20 @@ main:focus { outline: none; }
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
-.menu-btn:hover,
 .menu-btn:focus-visible {
   background: #E8B33A;
   border-color: #E8B33A;
   color: var(--gold-ink);
-}
-
-.menu-btn:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .menu-btn:hover {
+    background: #E8B33A;
+    border-color: #E8B33A;
+    color: var(--gold-ink);
+  }
 }
 
 /* Shared Section Styling */
@@ -843,15 +847,24 @@ h3 {
   border-radius: var(--radius-sm) var(--radius-sm) 0 0;
 }
 
-.faq-item summary:hover,
 .faq-item summary:focus-visible {
   background: #E8B33A;
   color: var(--gold-ink);
 }
 
-.faq-item summary:hover::after,
 .faq-item summary:focus-visible::after {
   color: var(--gold-ink);
+}
+
+@media (hover: hover) {
+  .faq-item summary:hover {
+    background: #E8B33A;
+    color: var(--gold-ink);
+  }
+
+  .faq-item summary:hover::after {
+    color: var(--gold-ink);
+  }
 }
 
 .faq-item summary::-webkit-details-marker { display: none; }

@@ -299,11 +299,23 @@ main:focus { outline: none; }
   cursor: pointer;
   padding: 0;
   flex: 0 0 auto;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .menu-btn:focus-visible {
+  background: #E8B33A;
+  border-color: #E8B33A;
+  color: var(--gold-ink);
   outline: 2px solid var(--gold);
   outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .menu-btn:hover {
+    background: #E8B33A;
+    border-color: #E8B33A;
+    color: var(--gold-ink);
+  }
 }
 
 /* Shared Section Styling */
@@ -602,8 +614,9 @@ h3 {
 
 .btn-outline:hover,
 .btn-outline:focus-visible {
-  background: var(--forest);
-  color: #FFFFFF;
+  background: #E8B33A;
+  border-color: #E8B33A;
+  color: var(--gold-ink);
 }
 
 .name-grid .btn-outline:hover,
@@ -826,6 +839,32 @@ h3 {
   justify-content: space-between;
   gap: 1rem;
   overflow-wrap: anywhere;
+  border-radius: var(--radius-sm);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.faq-item[open] summary {
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+
+.faq-item summary:focus-visible {
+  background: #E8B33A;
+  color: var(--gold-ink);
+}
+
+.faq-item summary:focus-visible::after {
+  color: var(--gold-ink);
+}
+
+@media (hover: hover) {
+  .faq-item summary:hover {
+    background: #E8B33A;
+    color: var(--gold-ink);
+  }
+
+  .faq-item summary:hover::after {
+    color: var(--gold-ink);
+  }
 }
 
 .faq-item summary::-webkit-details-marker { display: none; }
@@ -927,7 +966,10 @@ h3 {
   text-underline-offset: 3px;
 }
 
-.signup-privacy:hover { color: #FFFFFF; }
+.signup-privacy:hover,
+.signup-privacy:focus-visible {
+  color: #E8B33A;
+}
 
 /* Kit embeds, restyled to the approved forms. Guard modals stay Kit's. */
 .hero-kit .formkit-form,
@@ -1192,6 +1234,11 @@ h3 {
   text-underline-offset: 3px;
 }
 
+.footer-contact a:hover,
+.footer-contact a:focus-visible {
+  color: #E8B33A;
+}
+
 .footer-disclaimer {
   margin: 1rem 0 0;
   font-size: 0.86rem;
@@ -1215,7 +1262,7 @@ h3 {
 
 .footer-links a:hover,
 .footer-links a:focus-visible {
-  color: #FFFFFF;
+  color: #E8B33A;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -1232,6 +1279,11 @@ h3 {
 .footer-bottom a {
   color: rgba(255, 255, 255, 0.9);
   text-underline-offset: 3px;
+}
+
+.footer-bottom a:hover,
+.footer-bottom a:focus-visible {
+  color: #E8B33A;
 }
 
 /* Subpages: Our Story & Privacy */
@@ -1348,6 +1400,11 @@ h3 {
   font-weight: 500;
   text-underline-offset: 3px;
   overflow-wrap: anywhere;
+}
+
+.legal-doc a:hover,
+.legal-doc a:focus-visible {
+  color: #E8B33A;
 }
 
 .back-link {
